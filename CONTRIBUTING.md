@@ -75,6 +75,13 @@ The marketing website in `web/` is separate from the CLI frontend in `app/`. Fro
 
 ## Checks before a PR
 
+For changes to the review experience, apply [one review, two perspectives](docs/plans/aside-prd.md#one-review-two-perspectives). In the PR description, use one example to show:
+
+- What can someone responsible for the outcome understand or challenge without reading code? What evidence is missing?
+- How can an engineer reach the underlying change and verify it without an extra required step?
+
+Describe how you checked the affected paths. If a path is unchanged, say so. Use [the desktop scenario](docs/plans/aside-prd.md#93-desktop-review-acceptance-scenario) when a change crosses both perspectives.
+
 ```sh
 python3 tests/install_test.py
 pnpm -C app check

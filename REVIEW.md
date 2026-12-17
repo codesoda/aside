@@ -14,6 +14,7 @@ Review the behavior changed by the PR. Report actionable bugs or regressions wit
 
 # Aside instructions
 
+- For review UI changes, apply [one review, two perspectives](docs/plans/aside-prd.md#one-review-two-perspectives). Flag concrete cases where guidance misstates an outcome, hides missing evidence, blocks direct diff access or turns product feedback into technical sign-off. Do not require every change to add a second UI.
 - Verify PR diff completeness before trusting findings or marking a file reviewed. Missing files, truncated patches, unsupported content, and skipped scans must show incomplete coverage rather than an all-clear result.
 - Check that analysis runs, evidence, findings, and imported feedback belong to the current PR base/head snapshot. After a refresh, stale results and anchors must not appear current or move to a guessed line.
 - Check review acknowledgements against the canonical per-file diff fingerprint, not just a path, head SHA, or content hash. An unchanged effective diff retains its review state; a changed diff requires review again.

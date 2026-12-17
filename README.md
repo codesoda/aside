@@ -26,6 +26,8 @@
 
 ## About
 
+**[One review, two perspectives](docs/plans/aside-prd.md#one-review-two-perspectives).** We design Aside so everyone responsible for the software can ask “Does this do what we asked?” and engineers can go straight to “How does it work?” Both questions need the same evidence.
+
 Aside opens a PR review in a browser served by a local Rust CLI. It combines changed files, inline discussions, repository-wide include/exclude rules, and review progress. A local agent can inspect the same review and reply to feedback; publishing a review to GitHub requires a human confirmation. Review state lives on your machine, not in the target repository.
 
 This project is under active development. The backend and API are still being integrated; do not rely on it for publishing a production review until those checks pass. An uncertain or partial publication stays blocked until a human reconciles it on GitHub; automatic retries could duplicate a review.

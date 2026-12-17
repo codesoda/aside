@@ -48,6 +48,17 @@ An `aside` agent skill documents how coding agents invoke and interact with the 
 
 ### 1.2 Product principles
 
+#### One review, two perspectives
+
+Everyone responsible for the software should be able to challenge a change, whether a person or an agent wrote it. A reviewer should be able to question the outcome without reading code. An engineer should be able to inspect the exact change without going through a summary first.
+
+- **Product review** asks “Does this do what we asked?” Explain the proposed behaviour, who it affects, what the evidence shows, what remains unknown and what decision is needed. Identify the source of the brief. If it is missing, ask for it rather than treating an agent’s interpretation as the requirement.
+- **Code review** asks “How does it work?” Keep direct access to the full diff, line anchors, checks and discussions. Optional explanations must not block that path, even when no model is available.
+
+These are tasks, not permission levels. Both use one server-owned review, revision, scope and set of drafts. Distinguish an author’s claim from an observed result. Keep the source and any gaps visible in plain language. Accepting product intent does not mark files reviewed, approve a pull request, publish feedback, merge code or authorise a release.
+
+#### Review safeguards
+
 - **Human judgement first:** agents assist; they do not silently approve or publish reviews.
 - **Private first:** locally drafted comments do not appear on GitHub until explicit publication.
 - **Straight into the review:** no setup step between launch and reading diffs. Saved scope applies automatically.
@@ -77,6 +88,7 @@ GitHub's PR review workflow is workable but becomes inefficient for large, noisy
 1. **Human reviewer:** works through a PR visually, configures scope, records comments, and tracks what remains.
 2. **Developer/PR author using an agent:** asks the agent to launch Aside, monitors human comments and makes/responds to fixes.
 3. **Agent-assisted reviewer:** manually inspects code but asks an agent for explanations or summaries anchored to concrete files and lines.
+4. **Product or domain reviewer:** compares the proposed behaviour with customer needs, challenges assumptions and requests missing evidence without having to certify the implementation.
 
 ### 2.3 Success outcomes
 
@@ -730,6 +742,17 @@ A rule editor should display effective match counts and warn when a newly added 
 - **End-to-end tests:** bundled mock (`aside demo`) with browser automation; real GitHub interaction tests against test repos/fixtures under explicit opt-in.
 - **Release smoke tests:** executable contains HTML/CSS/JS assets and serves them on macOS/Linux/Windows target builds.
 - **Security tests:** CSRF/cross-origin requests, local credentials, untrusted diff strings, path traversal and stale publication attempts.
+
+### 9.3 Desktop review acceptance scenario
+
+Use this scenario to evaluate a proposed two-view experience. It describes a design target, not a shipped feature.
+
+**Fixture:** The brief requires a single-use sign-in link that expires after 15 minutes and asks for evidence that it works on phones. The author reports that all tests pass. The tests cover expiry but not reuse. A recorded example shows a second successful sign-in with the same link. No phone results are supplied.
+
+1. Without opening a diff, a reviewer can identify the broken promise, distinguish it from the unverified phone experience and ask for a fix and a repeat-use test.
+2. An engineer can go directly to the relevant change, inspect the checks and respond to the same feedback. Neither path requires an AI provider.
+3. Switch perspectives using the keyboard and return. Restore focus to the original control and preserve the selected change and draft. Switching alone must not change scope, acknowledgements, draft selection or publication state.
+4. Replace the patch and remove the recorded example. The earlier observation remains attributable to its revision. Neither perspective presents it as current evidence or claims the issue is fixed without new evidence.
 
 ---
 
